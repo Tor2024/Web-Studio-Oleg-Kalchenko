@@ -1,0 +1,839 @@
+/* Общие стили и сброс */
+:root {
+    --light-pastel-blue: #C7DCE0;
+    --white: #FFFFFF;
+    --light-grey: #E8E8E8;
+    --black-text: #111111;
+    --dark-text-color: #BBBBBB; /* Новый светло-серый цвет для текста */
+    --red-text: #FF0000; /* Добавляем новый красный цвет */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--dark-text-color); /* Изменяем на светло-серый */
+    line-height: 1.6;
+    margin: 0;
+    padding: 80px 0 0 0; /* Добавляем отступ сверху для фиксированного хедера */
+    background-color: var(--white);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--light-pastel-blue); /* Изменяем цвет заголовка */
+    line-height: 1.2;
+    margin-bottom: 0.5em;
+    font-weight: normal; /* Устанавливаем обычное начертание */
+}
+
+h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--light-pastel-blue); /* Изменяем цвет заголовка */
+    line-height: 1.2;
+    margin-bottom: 0.5em;
+    font-weight: normal; /* Устанавливаем обычное начертание */
+}
+
+h1 {
+    font-size: 3.5em;
+    font-weight: 700;
+    margin-bottom: 0.5em;
+    -webkit-text-stroke: 1px var(--black-text);
+}
+
+h2 {
+    font-size: 2.8em;
+    font-weight: 700;
+    margin-bottom: 1em;
+    text-align: center;
+}
+
+.subtitle {
+    font-size: 1.5em;
+    font-weight: 700; /* Делаем шрифт жирнее */
+    color: #000000; /* Устанавливаем чисто черный цвет */
+    margin-bottom: 1.5em;
+}
+
+a {
+    color: var(--dark-text-color); /* Изменяем на светло-серый */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--light-pastel-blue);
+}
+
+.button {
+    display: inline-block;
+    background-color: var(--light-pastel-blue);
+    color: var(--black-text);
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border: 1px solid var(--light-pastel-blue);
+}
+
+.button:hover {
+    background-color: var(--white);
+    color: var(--black-text);
+    border-color: var(--black-text);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    /* Общие фильтры для всех изображений, можно переопределить */
+    filter: grayscale(100%) brightness(1.1) sepia(0.05); /* Легкий прохладный оттенок */
+    transition: filter 0.5s ease; /* Плавный переход при изменении фильтра */
+}
+
+/* Специальные фильтры для конкретных секций */
+/* Эти стили больше не нужны, так как изображение стало фоном */
+.portfolio-image-wrapper:hover img {
+    filter: grayscale(0%) brightness(1) sepia(0);
+}
+
+/* Для фотографий клиентов оставляем оригинальный вид, без фильтров */
+.testimonials .client-photo {
+    filter: none; 
+}
+
+/* Header */
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 20px 0;
+    background-color: var(--white);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border-bottom: 3px solid var(--light-pastel-blue); /* Добавляем линию внизу хедера */
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.8em;
+    font-weight: 700; /* Возвращаем жирное начертание для логотипа по умолчанию, Montserrat хорошо его поддерживает */
+    display: flex;
+    align-items: center;
+    /* gap: 10px; */ /* Расстояние между логотипом и текстом - больше не нужно, т.к. логотип текстовый */
+}
+
+.logo span {
+    color: var(--dark-text-color); /* Устанавливаем светло-серый цвет для текста логотипа */
+}
+
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-list a {
+    font-weight: 400;
+    font-size: 1.1em;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.nav-list a.active,
+.nav-list a:hover {
+    color: var(--black-text);
+    font-weight: 500; /* Делаем активный пункт жирным */
+}
+
+.nav-list a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--black-text);
+    transition: width 0.3s ease;
+}
+
+.nav-list a:hover::after {
+    width: 100%;
+}
+
+/* Hero-блок */
+.hero-block {
+    background-color: var(--light-grey); /* Возвращаем исходный светло-серый фон */
+    padding: 0; /* Убираем padding, чтобы изображение могло растягиваться до края */
+    display: grid; /* Используем Grid для разделения контента */
+    grid-template-columns: 1fr 1fr; /* Две колонки: 1fr для текста, 1fr для изображения */
+    align-items: center;
+    position: relative; /* Добавляем для позиционирования линий */
+    overflow: hidden; /* Скрываем выходящие за границы линии */
+    /* min-height: 500px; */ /* Убираем минимальную высоту */
+}
+
+.digital-lines-container {
+    grid-column: 1 / -1; /* Занимает обе колонки, чтобы линии были фоном всего блока */
+    grid-row: 1 / -1;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none; /* Чтобы линии не мешали взаимодействию с контентом */
+}
+
+.vertical-line,
+.horizontal-line {
+    position: absolute;
+    background-color: var(--light-pastel-blue); /* Изменяем на цвет кнопок */
+    transition: opacity 0.3s ease; /* Плавное появление/исчезновение */
+}
+
+.vertical-line {
+    width: 1px;
+    height: 100%;
+    animation: moveVertical 10s linear infinite; /* Убрал 'alternate' */
+}
+
+.horizontal-line {
+    width: 100%;
+    height: 1px;
+    animation: moveHorizontal 10s linear infinite; /* Убрал 'alternate' */
+}
+
+/* Индивидуальные позиции и задержки для хаотичности */
+.line-1 { left: 10%; animation-delay: 0s; animation-duration: 9s; opacity: 0.7; }
+.line-2 { left: 30%; animation-delay: 2s; animation-duration: 11s; opacity: 0.6; }
+.line-3 { left: 50%; animation-delay: 4s; animation-duration: 10s; opacity: 0.8; }
+.line-4 { left: 70%; animation-delay: 1s; animation-duration: 12s; opacity: 0.5; }
+.line-5 { left: 90%; animation-delay: 3s; animation-duration: 8s; opacity: 0.9; }
+
+.line-6 { top: 10%; animation-delay: 0s; animation-duration: 10s; opacity: 0.8; }
+.line-7 { top: 30%; animation-delay: 3s; animation-duration: 9s; opacity: 0.7; }
+.line-8 { top: 50%; animation-delay: 1s; animation-duration: 11s; opacity: 0.6; }
+.line-9 { top: 70%; animation-delay: 4s; animation-duration: 12s; opacity: 0.9; }
+.line-10 { top: 20%; animation-delay: 2s; animation-duration: 8s; opacity: 0.5; }
+.line-11 { top: 40%; animation-delay: 5s; animation-duration: 10s; opacity: 0.8; }
+.line-12 { top: 80%; animation-delay: 0.5s; animation-duration: 7s; opacity: 0.6; }
+
+/* Анимации движения */
+@keyframes moveVertical {
+    0% { transform: translateY(-100%); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(100%); opacity: 0; }
+}
+
+@keyframes moveHorizontal {
+    0% { transform: translateX(-100%); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateX(100%); opacity: 0; }
+}
+
+.hero-block .container {
+    grid-column: 1 / 2; /* Контейнер с текстом занимает первую колонку */
+    grid-row: 1 / -1;
+    padding: 100px 20px; /* Возвращаем padding для контента */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative; /* Для размещения контента поверх анимации */
+    z-index: 1;
+}
+
+.hero-content {
+    /* flex: 1; */ /* Больше не нужен flex: 1, т.к. управляется grid-column */
+    /* text-align: left; */ /* Убираем выравнивание текста */
+    position: relative; /* Для размещения контента поверх анимации */
+    z-index: 1;
+    /* max-width: 500px; */ /* Убираем ограничение ширины */
+}
+
+.hero-image {
+    grid-column: 2 / 3; /* Изображение занимает вторую колонку */
+    grid-row: 1 / -1;
+    text-align: right;
+    position: relative; /* Для размещения контента поверх анимации */
+    z-index: 1;
+    height: 100%; /* Растягиваем на всю высоту грид-ячейки */
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* Выравниваем изображение вправо */
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Изображение занимает всю доступную область, обрезая лишнее */
+    border-radius: 0; /* Убираем border-radius, чтобы изображение прилегало к краю */
+    box-shadow: none; /* Убираем тень */
+    /* opacity: 0.5; */ /* Управляется mask-image */
+    clip-path: polygon(0% 0%, 20px 10%, 0% 30%, 30px 50%, 0% 70%, 10px 90%, 0% 100%, 100% 100%, 100% 0%);
+    -webkit-clip-path: polygon(0% 0%, 20px 10%, 0% 30%, 30px 50%, 0% 70%, 10px 90%, 0% 100%, 100% 100%, 100% 0%);
+    mask-image: linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 100%);
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 100%);
+}
+
+.hero-image img:hover {
+    filter: grayscale(0%) brightness(1) sepia(0);
+}
+
+.about-image img:hover {
+    filter: grayscale(0%) brightness(1) sepia(0);
+}
+
+.hero-video {
+    display: none;
+}
+
+/* Обо мне */
+.about-me {
+    padding: 100px 0;
+    background-color: var(--white); /* Фоновый цвет для правой части */
+    position: relative; /* Необходимо для позиционирования псевдоэлемента */
+    overflow: hidden; /* Обрезает содержимое, выходящее за границы псевдоэлемента */
+}
+
+.about-me::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--light-pastel-blue); /* Цвет такой же, как у кнопок */
+    clip-path: polygon(0% 0%, 0% 100%, 50% 100%); /* Диагональная форма из левого нижнего угла в верхний правый (на 50% ширины) */
+    z-index: 0; /* Размещаем под основным контентом */
+}
+
+.about-me .container {
+    position: relative; /* Размещаем контент над псевдоэлементом */
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.about-content {
+    flex: 1;
+}
+
+.about-content h2 {
+    text-align: left;
+}
+
+.about-content p {
+    color: var(--dark-text-color); /* Изменяем на светло-серый */
+}
+
+/* Процесс / Методология */
+.process {
+    padding: 100px 0;
+    background-color: var(--light-grey);
+}
+
+.process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.process-steps .step {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Добавляем плавный переход */
+}
+
+.process-steps .step:hover { /* Анимация при наведении */
+    transform: translateY(-10px); /* Приподнимаем карточку */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2); /* Увеличиваем тень */
+}
+
+.process-steps .step h3 {
+    font-size: 1.5em;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+/* Портфолио */
+.portfolio {
+    padding: 100px 0;
+    background-color: var(--white);
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 50px;
+    margin-top: 50px;
+}
+
+.portfolio-grid .project {
+    background-color: var(--white); /* Изменяем на белый фон */
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.portfolio-grid .project img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+}
+
+.portfolio-grid .project h3 {
+    font-size: 2em;
+    margin: 20px 0 10px;
+}
+
+.portfolio-grid .project p {
+    padding: 0 20px 30px;
+    color: var(--dark-text-color); /* Изменяем на светло-серый */
+    white-space: pre-wrap; /* Сохраняет форматирование текста, включая переносы строк */
+    text-align: left; /* Выравнивание текста по левому краю */
+}
+
+/* Отзывы */
+.testimonials {
+    padding: 100px 0;
+    background-color: var(--light-grey);
+}
+
+.testimonials .testimonial-grid {
+    display: flex; /* Изменяем на flex для горизонтальной прокрутки */
+    gap: 20px; /* Уменьшаем расстояние между отзывами */
+    margin-top: 50px;
+    overflow: hidden; /* Скрываем элементы, выходящие за границы */
+    position: relative; /* Для позиционирования элементов внутри */
+    width: 100%; /* Занимаем всю доступную ширину */
+    padding-bottom: 20px; /* Добавляем отступ, чтобы нижний край не обрезался */
+}
+
+@keyframes scrollTestimonials {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } /* Прокручиваем на 50% ширины, так как JS дублирует элементы */
+}
+
+.testimonials .testimonial {
+    min-width: 240px; /* Увеличиваем ширину карточек в 2 раза */
+    max-width: 270px; /* Соответственно увеличиваем max-width */
+    flex-shrink: 0; /* Предотвращаем сжатие элементов */
+    background-color: var(--white);
+    padding: 15px; /* Уменьшим padding */
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    height: auto; /* Позволяем высоте подстраиваться под содержимое */
+    display: flex; /* Делаем flex-контейнером для выравнивания содержимого */
+    flex-direction: column;
+    justify-content: space-between; /* Распределяем пространство */
+    align-items: center; /* Центрируем содержимое */
+}
+
+.testimonials .client-photo {
+    width: 60px; /* Еще уменьшим размер фото */
+    height: 60px; /* Еще уменьшим размер фото */
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 8px; /* Еще уменьшим нижний отступ */
+    border: 2px solid var(--light-pastel-blue);
+    display: block; /* Убедимся, что изображение - блочный элемент */
+    flex-shrink: 0; /* Предотвращаем сжатие фото */
+}
+
+.testimonials .quote {
+    font-style: italic;
+    font-size: 0.9em; /* Еще уменьшим размер шрифта */
+    margin-bottom: 8px; /* Еще уменьшим нижний отступ */
+    color: var(--dark-text-color);
+    line-height: 1.2; /* Немного изменим line-height */
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* Ограничение в 3 строки */
+    line-clamp: 3; /* Стандартное свойство для совместимости */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    height: 3.6em; /* 3 строки * 1.2em (line-height) = 3.6em */
+    text-align: center; /* Центрируем текст отзыва */
+}
+
+.testimonials .client-name {
+    font-weight: 500;
+    color: var(--dark-text-color);
+    font-size: 0.9em; /* Уменьшим размер шрифта для имени */
+}
+
+/* Цены */
+.pricing {
+    padding: 100px 0;
+    background-color: var(--white);
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.price-plan {
+    background-color: var(--light-grey);
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.price-plan h3 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+.price-plan .price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3em;
+    font-weight: 700;
+    color: var(--dark-text-color); /* Изменяем на светло-серый */
+    margin-bottom: 30px;
+    min-height: 1.2em; /* Добавляем минимальную высоту для выравнивания */
+}
+
+.price-plan .price span {
+    font-size: 0.6em;
+    vertical-align: super;
+}
+
+.price-plan ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+    flex-grow: 1;
+}
+
+.price-plan ul li {
+    margin-bottom: 10px;
+    color: var(--dark-text-color); /* Изменяем на светло-серый */
+}
+
+/* Контакты */
+.contact {
+    padding: 100px 0;
+    background-color: var(--light-pastel-blue);
+    text-align: center;
+}
+
+.contact h2 {
+    color: var(--black-text); /* Оставляем черный цвет для заголовка в секции контактов */
+}
+
+.contact p {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    color: var(--dark-text-color); /* Изменяем на светло-серый */
+}
+
+.contact-info {
+    margin-bottom: 40px;
+}
+
+.contact-info p {
+    margin: 10px 0;
+}
+
+.contact-info a {
+    color: var(--dark-text-color); /* Изменяем на светло-серый */
+    text-decoration: underline;
+}
+
+.contact-info a:hover {
+    color: var(--white);
+}
+
+/* Footer */
+.footer {
+    background-color: var(--black-text);
+    color: var(--white);
+    text-align: center;
+    padding: 40px 0;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 0.9em;
+    color: var(--light-grey);
+}
+
+.footer p a {
+    color: var(--white); /* Устанавливаем белый цвет для ссылок в футере */
+}
+
+.footer p a:hover {
+    color: var(--light-pastel-blue); /* Сохраняем эффект при наведении */
+}
+
+/* Cookie Banner */
+.cookie-banner {
+    display: none; /* Скрыто по умолчанию, управляется JS */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--black-text);
+    color: var(--white);
+    padding: 15px 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+}
+
+.cookie-banner .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.cookie-banner p {
+    margin: 0;
+    flex-grow: 1;
+    font-size: 0.9em;
+    color: var(--white);
+}
+
+.cookie-banner a {
+    color: var(--light-pastel-blue);
+    text-decoration: underline;
+}
+
+.cookie-banner a:hover {
+    color: var(--white);
+}
+
+.cookie-banner .button {
+    flex-shrink: 0;
+    background-color: var(--light-pastel-blue);
+    color: var(--black-text);
+    border: none;
+    cursor: pointer;
+    padding: 8px 20px;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.cookie-banner .button:hover {
+    background-color: var(--white);
+    color: var(--black-text);
+}
+
+/* Медиа-запросы для адаптивности */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5em;
+    }
+
+    h2 {
+        font-size: 2em;
+    }
+
+    .subtitle {
+        font-size: 1.2em;
+    }
+
+    .nav-list {
+        display: none; /* Скрыть навигацию на мобильных, можно реализовать бургер-меню */
+    }
+
+    .nav {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .hero-block {
+        grid-template-columns: 1fr; /* На мобильных одна колонка */
+        padding: 50px 0; /* Возвращаем вертикальный padding */
+        min-height: auto;
+    }
+
+    .hero-block .container {
+        grid-column: 1 / -1; /* Контент занимает всю ширину */
+        padding: 0 20px; /* Убираем горизонтальный padding, чтобы текст был центрирован */
+        text-align: center;
+    }
+
+    .hero-content {
+        max-width: none;
+    }
+
+    .hero-image {
+        grid-column: 1 / -1; /* Изображение занимает всю ширину */
+        height: 300px; /* Устанавливаем фиксированную высоту для изображения на мобильных */
+        justify-content: center; /* Центрируем изображение на мобильных */
+    }
+
+    .hero-image img {
+        border-radius: 8px; /* Возвращаем border-radius для мобильных */
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Возвращаем тень для мобильных */
+    }
+
+    .hero-image,
+    .about-image {
+        order: -1; /* Переместить изображение наверх на мобильных */
+    }
+
+    .process-steps,
+    .portfolio-grid,
+    .testimonial-grid,
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cookie-banner .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .cookie-banner p {
+        margin-bottom: 10px;
+    }
+} 
+
+.portfolio .portfolio-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    height: 500px;
+}
+
+.portfolio .portfolio-grid .project img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* Стили для изображений в админ-панели */
+.portfolio-item img {
+    width: 100px !important;
+    height: 100px !important;
+    object-fit: cover !important;
+    border-radius: 4px !important;
+    position: static !important; /* Отменяем абсолютное позиционирование */
+    filter: none !important; /* Убираем фильтр grayscale */
+    transition: none !important; /* Убираем transition */
+}
+
+.portfolio-item .portfolio-image-wrapper {
+    width: 100px; /* Задаем фиксированную ширину */
+    height: 100px; /* Задаем фиксированную высоту */
+    overflow: hidden; /* Обрезаем, если изображение выходит за границы */
+    border-radius: 4px; /* Соответствует border-radius изображения */
+    flex-shrink: 0; /* Предотвращаем сжатие в flex-контейнере */
+    position: relative; /* Чтобы дочерние элементы могли позиционироваться относительно */
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+@keyframes slide-in-left {
+    0% { transform: translateX(-100%); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slide-in-right {
+    0% { transform: translateX(100%); opacity: 0; }
+    100% { transform: translateX(0); opacity: 1; }
+} 
+
+.order-form {
+    max-width: 600px;
+    margin: 40px auto 0 auto;
+    padding: 30px;
+    background-color: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.order-form .form-group {
+    margin-bottom: 20px;
+}
+
+.order-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--black-text);
+}
+
+.order-form input[type="email"],
+.order-form input[type="tel"],
+.order-form input[type="text"], /* Добавлено для поля имени */
+.order-form select,
+.order-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--light-grey);
+    border-radius: 5px;
+    font-family: 'Inter', sans-serif;
+    font-size: 1em;
+    color: var(--black-text);
+    background-color: var(--white);
+    box-sizing: border-box; /* Учитываем padding и border в общей ширине */
+}
+
+.order-form textarea {
+    resize: vertical; /* Разрешаем изменение размера только по вертикали */
+}
+
+.order-form .button {
+    width: auto;
+    padding: 12px 30px;
+    font-size: 1.1em;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+} 
